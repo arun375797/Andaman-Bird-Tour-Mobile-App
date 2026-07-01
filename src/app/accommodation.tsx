@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 
 import { Button } from '@/components/buttons/Button';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
+import { COLORS } from '@/constants/colors';
 import { ACCOMMODATION, ACCOMMODATION_PAGE } from '@/data';
 import { ROUTES } from '@/navigation/routes';
 import { imageUrl } from '@/utils/images';
@@ -34,7 +35,7 @@ function HotelCard({
                 marginRight: 8,
                 borderRadius: 8,
                 borderWidth: photoIndex === index ? 2 : 0,
-                borderColor: '#0f2e1f',
+                borderColor: COLORS.brand.DEFAULT,
               }}
               contentFit="cover"
             />

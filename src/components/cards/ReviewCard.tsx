@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
+import { COLORS } from '@/constants/colors';
 import { resolveImageSource } from '@/utils/images';
 
 interface ReviewCardProps {
@@ -22,7 +23,7 @@ export function ReviewCard({ name, text, image, compact }: ReviewCardProps) {
         {image ? (
           <Image
             source={resolveImageSource(image, 480)}
-            style={{ width: 48, height: 48, borderRadius: 24, borderWidth: 2, borderColor: '#d8f3dc' }}
+            style={{ width: 48, height: 48, borderRadius: 24, borderWidth: 2, borderColor: COLORS.surface.sky }}
             contentFit="cover"
           />
         ) : (
@@ -34,7 +35,7 @@ export function ReviewCard({ name, text, image, compact }: ReviewCardProps) {
           <Text className="font-display text-base font-bold text-brand">{name}</Text>
           <View className="mt-1 flex-row gap-0.5">
             {[1, 2, 3, 4, 5].map((star) => (
-              <Ionicons key={star} name="star" size={12} color="#00bb7f" />
+              <Ionicons key={star} name="star" size={12} color={COLORS.accent.bright} />
             ))}
           </View>
         </View>

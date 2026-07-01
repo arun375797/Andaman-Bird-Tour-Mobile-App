@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
+import { COLORS } from '@/constants/colors';
+
 interface FaqItem {
   question: string;
   answer: string;
@@ -41,7 +43,7 @@ export function FaqAccordion({ items, limit }: FaqAccordionProps) {
                 <Ionicons
                   name={isOpen ? 'remove' : 'add'}
                   size={18}
-                  color={isOpen ? '#00bb7f' : '#0f2e1f'}
+                  color={isOpen ? COLORS.accent.DEFAULT : COLORS.brand.DEFAULT}
                 />
               </View>
               <Text className="flex-1 font-display text-[15px] font-semibold leading-snug text-brand">

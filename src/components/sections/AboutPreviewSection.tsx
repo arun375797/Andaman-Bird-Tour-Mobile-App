@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 
 import { Button } from '@/components/buttons/Button';
 import { ROUTES } from '@/navigation/routes';
+import { GRADIENTS } from '@/constants/colors';
 import { imageUrl } from '@/utils/images';
 
 interface AboutPreviewSectionProps {
@@ -33,11 +34,11 @@ export function AboutPreviewSection({
           contentFit="cover"
         />
         <LinearGradient
-          colors={['transparent', 'rgba(15,46,31,0.9)']}
+          colors={[...GRADIENTS.cardSoft]}
           style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 100 }}
         />
         <View className="absolute bottom-4 left-4 right-4">
-          <Text className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-200">
+          <Text className="text-[10px] font-bold uppercase tracking-[0.2em] text-sky-100">
             {founderRole}
           </Text>
           <Text className="mt-1 font-display text-2xl font-bold text-white">{title}</Text>

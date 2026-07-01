@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 
 import { Button } from '@/components/buttons/Button';
+import { COLORS, GRADIENTS } from '@/constants/colors';
 import { HOME_CONTENT } from '@/data';
 import { ROUTES } from '@/navigation/routes';
 import { imageUrl } from '@/utils/images';
@@ -38,7 +39,7 @@ export function HomeHero() {
           transition={500}
         />
         <LinearGradient
-          colors={['rgba(15,46,31,0.05)', 'rgba(15,46,31,0.55)', 'rgba(15,46,31,0.95)']}
+          colors={[...GRADIENTS.hero]}
           locations={[0, 0.45, 1]}
           style={{ position: 'absolute', inset: 0 }}
         />
@@ -103,14 +104,17 @@ export function HomeHero() {
         {HOME_CONTENT.stats.map((stat, statIndex) => (
           <View
             key={stat.label}
-            className="flex-1 rounded-2xl border border-white/10 bg-white/8 px-3 py-4"
-            style={{ backgroundColor: 'rgba(255,255,255,0.08)' }}
+            className="flex-1 rounded-2xl border border-white/15 bg-white/10 px-3 py-4"
           >
-            <View className="mb-2 h-9 w-9 items-center justify-center rounded-xl bg-accent/20">
-              <Ionicons name={STAT_ICONS[statIndex] ?? 'sparkles-outline'} size={18} color="#00bb7f" />
+            <View className="mb-2 h-9 w-9 items-center justify-center rounded-xl bg-accent/25">
+              <Ionicons
+                name={STAT_ICONS[statIndex] ?? 'sparkles-outline'}
+                size={18}
+                color={COLORS.accent.bright}
+              />
             </View>
             <Text className="font-display text-sm font-bold text-white">{stat.label}</Text>
-            <Text className="mt-1 text-[11px] leading-4 text-emerald-100/75">{stat.description}</Text>
+            <Text className="mt-1 text-[11px] leading-4 text-sky-100/80">{stat.description}</Text>
           </View>
         ))}
       </View>

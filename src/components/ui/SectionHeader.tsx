@@ -27,7 +27,7 @@ export function SectionHeader({
         <Text
           className={cn(
             'text-[11px] font-bold uppercase tracking-[0.22em]',
-            light ? 'text-emerald-200' : 'text-accent',
+            light ? 'text-sky-100' : 'text-accent',
           )}
         >
           {label}

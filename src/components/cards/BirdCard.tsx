@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, Text, View } from 'react-native';
 
+import { GRADIENTS } from '@/constants/colors';
 import { imageUrl } from '@/utils/images';
 
 interface BirdCardProps {
@@ -26,10 +27,10 @@ export function BirdCard({ name, scientificName, image, category, onPress }: Bir
           transition={300}
         />
         <LinearGradient
-          colors={['transparent', 'rgba(15,46,31,0.7)']}
+          colors={[...GRADIENTS.card]}
           style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 48 }}
         />
-        <Text className="absolute bottom-2 left-2 text-[9px] font-bold uppercase tracking-wide text-emerald-200">
+        <Text className="absolute bottom-2 left-2 text-[9px] font-bold uppercase tracking-wide text-sky-100">
           {category}
         </Text>
       </View>

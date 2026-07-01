@@ -4,6 +4,7 @@ import { Tabs } from 'expo-router';
 import { Platform, View } from 'react-native';
 
 import { WhatsAppFab } from '@/components/buttons/WhatsAppFab';
+import { COLORS } from '@/constants/colors';
 
 type TabIconName = keyof typeof Ionicons.glyphMap;
 
@@ -14,7 +15,7 @@ function TabIcon({ name, focused }: { name: TabIconName; focused: boolean }) {
         focused ? 'bg-brand/10' : 'bg-transparent'
       }`}
     >
-      <Ionicons name={name} size={22} color={focused ? '#0f2e1f' : '#94a3b8'} />
+      <Ionicons name={name} size={22} color={focused ? COLORS.brand.DEFAULT : COLORS.ink.subtle} />
     </View>
   );
 }
@@ -25,8 +26,8 @@ export default function TabsLayout() {
       <Tabs
         screenOptions={{
           headerShown: false,
-          tabBarActiveTintColor: '#0f2e1f',
-          tabBarInactiveTintColor: '#94a3b8',
+          tabBarActiveTintColor: COLORS.brand.DEFAULT,
+          tabBarInactiveTintColor: COLORS.ink.subtle,
           tabBarBackground: () =>
             Platform.OS === 'ios' ? (
               <BlurView intensity={72} tint="light" style={{ flex: 1 }} />

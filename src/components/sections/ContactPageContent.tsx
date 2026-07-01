@@ -7,6 +7,7 @@ import { ContactHero } from '@/components/sections/ContactHero';
 import { Button } from '@/components/buttons/Button';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { CONTACT, ENQUIRY_FORM, WHATSAPP_MESSAGE } from '@/constants/contact';
+import { COLORS } from '@/constants/colors';
 import { CONTACT_PAGE } from '@/data';
 import {
   openDirections,
@@ -70,7 +71,7 @@ export function ContactPageContent({ showHero = true }: ContactPageContentProps)
               {CONTACT_PAGE.benefits.map((benefit) => (
                 <View key={benefit} className="flex-row items-start gap-3">
                   <View className="mt-0.5 h-5 w-5 items-center justify-center rounded-full bg-accent/20">
-                    <Ionicons name="checkmark" size={12} color="#00bb7f" />
+                    <Ionicons name="checkmark" size={12} color={COLORS.accent.teal} />
                   </View>
                   <Text className="flex-1 text-[14px] leading-6 text-ink-muted">{benefit}</Text>
                 </View>
@@ -85,7 +86,7 @@ export function ContactPageContent({ showHero = true }: ContactPageContentProps)
                 className="flex-1 rounded-2xl border border-brand/5 bg-surface-muted p-4"
               >
                 <View className="h-9 w-9 items-center justify-center rounded-xl bg-white">
-                  <Ionicons name={feature.icon as keyof typeof Ionicons.glyphMap} size={18} color="#0f2e1f" />
+                  <Ionicons name={feature.icon as keyof typeof Ionicons.glyphMap} size={18} color={COLORS.brand.DEFAULT} />
                 </View>
                 <Text className="mt-3 font-display text-sm font-bold text-brand">{feature.title}</Text>
                 <Text className="mt-1.5 text-xs leading-5 text-ink-muted">{feature.description}</Text>
@@ -154,11 +155,11 @@ export function ContactPageContent({ showHero = true }: ContactPageContentProps)
             />
             <View className="mt-5 rounded-2xl bg-white/10 px-4 py-4">
               <View className="flex-row items-start gap-3">
-                <Ionicons name="location-outline" size={18} color="#00bb7f" />
+                <Ionicons name="location-outline" size={18} color={COLORS.accent.bright} />
                 <Text className="flex-1 text-sm leading-6 text-white/90">{CONTACT.address}</Text>
               </View>
               <View className="mt-3 flex-row items-center gap-3">
-                <Ionicons name="time-outline" size={18} color="#00bb7f" />
+                <Ionicons name="time-outline" size={18} color={COLORS.accent.bright} />
                 <Text className="text-sm text-white/85">{CONTACT.hours}</Text>
               </View>
             </View>
@@ -196,7 +197,7 @@ export function ContactPageContent({ showHero = true }: ContactPageContentProps)
                 onPress={() => void openExternalUrl(social.url)}
                 className="h-12 w-12 items-center justify-center rounded-2xl border border-brand/10 bg-white shadow-card active:bg-surface-muted"
               >
-                <Ionicons name={social.icon} size={22} color="#0f2e1f" />
+                <Ionicons name={social.icon} size={22} color={COLORS.brand.DEFAULT} />
               </Pressable>
             ))}
           </View>

@@ -1,33 +1,44 @@
+/** Coastal Island — ocean teal, warm sand neutrals, coral sunset accents (travel / nature UX) */
 export const COLORS = {
   brand: {
-    DEFAULT: '#0f2e1f',
-    dark: '#0a1f14',
-    light: '#2d6a4f',
-    forest: '#004e3b',
+    DEFAULT: '#1A3C40',
+    dark: '#0F2829',
+    light: '#2D6A6F',
+    ocean: '#3D7A8C',
   },
   accent: {
-    DEFAULT: '#00bb7f',
-    bright: '#00d294',
-    teal: '#00d3bd',
-    mint: '#00baa7',
+    DEFAULT: '#E07A5F',
+    bright: '#F4A261',
+    teal: '#3D9DA6',
+    sage: '#5BAF9A',
   },
   surface: {
     DEFAULT: '#ffffff',
-    muted: '#f0faf3',
-    sky: '#dff4f8',
-    mint: '#d8f3dc',
+    muted: '#F7F4EF',
+    sky: '#E8F4F8',
+    sand: '#F0E8DC',
   },
   ink: {
-    DEFAULT: '#0f172b',
-    muted: '#64748b',
-    subtle: '#94a3b8',
+    DEFAULT: '#1A2B32',
+    muted: '#5C6B73',
+    subtle: '#8A9BA8',
   },
   status: {
-    success: '#00bb7f',
-    warning: '#f59e0b',
-    error: '#ef4444',
-    info: '#0ea5e9',
+    success: '#3D9DA6',
+    warning: '#F4A261',
+    error: '#E07A5F',
+    info: '#3D7A8C',
   },
+  social: {
+    whatsapp: '#25D366',
+  },
+} as const;
+
+export const GRADIENTS = {
+  hero: ['rgba(26,60,64,0.08)', 'rgba(26,60,64,0.52)', 'rgba(26,60,64,0.94)'] as const,
+  card: ['transparent', 'rgba(26,60,64,0.78)'] as const,
+  cardSoft: ['transparent', 'rgba(26,60,64,0.88)'] as const,
+  cta: ['#1A3C40', '#2D6A6F', '#3D7A8C'] as const,
 } as const;
 
 export type ColorScheme = 'light' | 'dark' | 'system';

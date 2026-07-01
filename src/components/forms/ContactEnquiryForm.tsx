@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 
 import { Button } from '@/components/buttons/Button';
 import { CONTACT, ENQUIRY_FORM, WHATSAPP_MESSAGE } from '@/constants/contact';
+import { COLORS } from '@/constants/colors';
 import { submitEnquiry } from '@/services/contact/enquiry';
 import { openPhone, openWhatsApp } from '@/utils/linking';
 
@@ -29,7 +30,7 @@ function FormField({
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder ?? label}
-        placeholderTextColor="#94a3b8"
+        placeholderTextColor={COLORS.ink.subtle}
         keyboardType={keyboardType}
         autoCapitalize={keyboardType === 'email-address' ? 'none' : 'words'}
         multiline={multiline}
@@ -60,7 +61,7 @@ export function ContactEnquiryForm() {
     return (
       <View className="items-center rounded-[24px] border border-brand/10 bg-surface-muted px-6 py-10">
         <View className="h-14 w-14 items-center justify-center rounded-full bg-accent/20">
-          <Ionicons name="checkmark-circle" size={32} color="#00bb7f" />
+          <Ionicons name="checkmark-circle" size={32} color={COLORS.accent.teal} />
         </View>
         <Text className="mt-5 text-center font-display text-xl font-bold text-brand">
           {ENQUIRY_FORM.successTitle}

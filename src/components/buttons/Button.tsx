@@ -23,7 +23,7 @@ const variantStyles: Record<ButtonVariant, string> = {
 
 const textVariantStyles: Record<ButtonVariant, string> = {
   primary: 'text-white',
-  secondary: 'text-brand-dark',
+  secondary: 'text-white',
   ghost: 'text-brand',
   outline: 'text-brand',
   outlineLight: 'text-white',

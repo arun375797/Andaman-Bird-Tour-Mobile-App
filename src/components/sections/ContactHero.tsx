@@ -3,6 +3,7 @@ import { Text, View } from 'react-native';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 
+import { GRADIENTS } from '@/constants/colors';
 import { CONTACT_PAGE } from '@/data';
 import { imageUrl } from '@/utils/images';
 
@@ -27,12 +28,12 @@ export function ContactHero() {
         transition={500}
       />
       <LinearGradient
-        colors={['rgba(15,46,31,0.15)', 'rgba(15,46,31,0.65)', 'rgba(15,46,31,0.95)']}
+        colors={[...GRADIENTS.hero]}
         locations={[0, 0.5, 1]}
         style={{ position: 'absolute', inset: 0 }}
       />
       <View className="absolute inset-x-0 bottom-0 px-5 pb-8 pt-16">
-        <Text className="text-[11px] font-bold uppercase tracking-[0.22em] text-emerald-200">
+        <Text className="text-[11px] font-bold uppercase tracking-[0.22em] text-sky-100">
           Get in touch
         </Text>
         <Text className="mt-2 font-display text-[28px] font-bold leading-tight text-white">

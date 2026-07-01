@@ -2,6 +2,7 @@ import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { cn } from '@/utils';
+import { COLORS } from '@/constants/colors';
 
 interface ContactMethodCardProps {
   icon: keyof typeof Ionicons.glyphMap;
@@ -28,13 +29,13 @@ export function ContactMethodCard({ icon, label, value, onPress, accent }: Conta
           accent ? 'bg-accent' : 'bg-brand',
         )}
       >
-        <Ionicons name={icon} size={20} color={accent ? '#0a1f14' : '#ffffff'} />
+        <Ionicons name={icon} size={20} color={accent ? COLORS.surface.DEFAULT : COLORS.surface.DEFAULT} />
       </View>
       <View className="min-w-0 flex-1">
         <Text className="text-[11px] font-bold uppercase tracking-wide text-ink-muted">{label}</Text>
         <Text className="mt-1 text-[15px] font-semibold leading-snug text-brand">{value}</Text>
       </View>
-      <Ionicons name="chevron-forward" size={16} color="#94a3b8" />
+      <Ionicons name="chevron-forward" size={16} color={COLORS.ink.subtle} />
     </Pressable>
   );
 }
@@ -50,13 +51,13 @@ interface QuickContactActionProps {
 const quickIconBg = {
   whatsapp: 'bg-[#25D366]',
   phone: 'bg-brand',
-  email: 'bg-surface-muted',
+  email: 'bg-surface-sky',
 };
 
 const quickIconColors = {
-  whatsapp: '#ffffff',
-  phone: '#ffffff',
-  email: '#0f2e1f',
+  whatsapp: COLORS.surface.DEFAULT,
+  phone: COLORS.surface.DEFAULT,
+  email: COLORS.brand.DEFAULT,
 };
 
 export function QuickContactAction({

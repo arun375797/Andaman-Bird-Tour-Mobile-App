@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
 import { BOOK_NAV, FOOTER_LINKS, LEGAL_LINKS } from '@/constants/site';
+import { COLORS } from '@/constants/colors';
 import { ROUTES } from '@/navigation/routes';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 
@@ -48,7 +49,7 @@ function LinkSection({
                 <Text className="mt-1 text-sm text-ink-muted">{item.description}</Text>
               ) : null}
             </View>
-            <Ionicons name="chevron-forward" size={16} color="#94a3b8" />
+            <Ionicons name="chevron-forward" size={16} color={COLORS.ink.subtle} />
           </Pressable>
         ))}
       </View>
@@ -76,8 +77,8 @@ export default function MoreScreen() {
           onPress={() => router.push(ROUTES.contact)}
           className="flex-row items-center justify-center gap-2 rounded-full bg-accent py-4 shadow-soft active:bg-accent-bright"
         >
-          <Ionicons name="chatbubble-ellipses-outline" size={18} color="#0a1f14" />
-          <Text className="font-display text-[15px] font-semibold text-brand-dark">Contact & Enquiry</Text>
+          <Ionicons name="chatbubble-ellipses-outline" size={18} color={COLORS.surface.DEFAULT} />
+          <Text className="font-display text-[15px] font-semibold text-white">Contact & Enquiry</Text>
         </Pressable>
       </ScrollView>
     </SafeAreaView>

@@ -3,6 +3,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, Text, View } from 'react-native';
 
+import { GRADIENTS, COLORS } from '@/constants/colors';
 import { imageUrl } from '@/utils/images';
 
 interface TourCardProps {
@@ -39,14 +40,14 @@ export function TourCard({
           transition={300}
         />
         <LinearGradient
-          colors={['transparent', 'rgba(15,46,31,0.75)']}
+          colors={[...GRADIENTS.card]}
           style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 80 }}
         />
         <View className="absolute bottom-3 left-4 right-4 flex-row items-end justify-between">
           <View className="flex-1">
             {badge ? (
               <View className="mb-2 self-start rounded-full bg-accent px-2.5 py-1">
-                <Text className="text-[10px] font-bold uppercase tracking-wide text-brand-dark">
+                <Text className="text-[10px] font-bold uppercase tracking-wide text-white">
                   {badge}
                 </Text>
               </View>
@@ -69,7 +70,7 @@ export function TourCard({
         ) : null}
         {location ? (
           <View className="mt-3 flex-row items-center gap-1.5">
-            <Ionicons name="location-outline" size={14} color="#00bb7f" />
+            <Ionicons name="location-outline" size={14} color={COLORS.accent.teal} />
             <Text className="text-sm font-medium text-accent">{location}</Text>
           </View>
         ) : null}

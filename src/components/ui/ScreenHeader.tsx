@@ -1,3 +1,4 @@
+import { COLORS } from '@/constants/colors';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
@@ -14,7 +15,7 @@ export function ScreenHeader({ title, subtitle, showBack = true }: ScreenHeaderP
 
   return (
     <View
-      className="border-b border-brand/5 bg-white px-5 pb-5"
+      className="border-b border-brand/8 bg-surface-muted px-5 pb-5"
       style={{ paddingTop: insets.top + 10 }}
     >
       {showBack ? (
@@ -24,7 +25,7 @@ export function ScreenHeader({ title, subtitle, showBack = true }: ScreenHeaderP
           onPress={() => router.back()}
           className="mb-4 flex-row items-center gap-1 self-start rounded-full bg-surface-muted px-3 py-2 active:bg-surface-sky"
         >
-          <Ionicons name="chevron-back" size={18} color="#0f2e1f" />
+          <Ionicons name="chevron-back" size={18} color={COLORS.brand.DEFAULT} />
           <Text className="font-display text-sm font-semibold text-brand">Back</Text>
         </Pressable>
       ) : null}

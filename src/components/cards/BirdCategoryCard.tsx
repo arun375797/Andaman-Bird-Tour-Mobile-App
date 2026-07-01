@@ -4,6 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
+import { GRADIENTS, COLORS } from '@/constants/colors';
 import { ROUTES } from '@/navigation/routes';
 import { imageUrl } from '@/utils/images';
 
@@ -27,7 +28,7 @@ export function BirdCategoryCard({ id, title, description, image }: BirdCategory
           contentFit="cover"
         />
         <LinearGradient
-          colors={['transparent', 'rgba(15,46,31,0.8)']}
+          colors={[...GRADIENTS.card]}
           style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 72 }}
         />
         <Text className="absolute bottom-3 left-4 font-display text-lg font-bold text-white">{title}</Text>
@@ -38,7 +39,7 @@ export function BirdCategoryCard({ id, title, description, image }: BirdCategory
         </Text>
         <View className="mt-3 flex-row items-center gap-1">
           <Text className="text-sm font-semibold text-accent">Explore birds</Text>
-          <Ionicons name="arrow-forward" size={14} color="#00bb7f" />
+          <Ionicons name="arrow-forward" size={14} color={COLORS.accent.DEFAULT} />
         </View>
       </View>
     </Pressable>
