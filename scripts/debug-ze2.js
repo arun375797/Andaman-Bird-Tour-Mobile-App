@@ -1,0 +1,10 @@
+const fs = require('fs');
+const js = fs.readFileSync('website-bundle.js', 'utf8');
+const hint = 'Forest birding in the Andamans';
+const hintIdx = js.indexOf(hint);
+console.log('hint', hintIdx);
+const zeStart = js.lastIndexOf('ze=[', hintIdx);
+console.log('zeStart', zeStart);
+console.log(js.substring(zeStart, zeStart + 200));
+const end = js.indexOf('],Be=[', zeStart);
+console.log('end', end);

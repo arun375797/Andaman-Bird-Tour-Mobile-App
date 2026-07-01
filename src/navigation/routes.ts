@@ -1,0 +1,25 @@
+export const ROUTES = {
+  splash: '/',
+  home: '/(tabs)/home',
+  tours: '/(tabs)/tours',
+  birds: '/(tabs)/birds',
+  contact: '/(tabs)/contact',
+  more: '/(tabs)/more',
+  about: '/about-us',
+  birdTours: '/bird-tours',
+  dayTrips: '/day-trips',
+  birdsOfAndaman: '/birds-of-andaman',
+  birdDetail: (slug: string) => `/birds/${slug}` as const,
+  tourDetail: (slug: string) => `/tours/${slug}` as const,
+  tripReport: '/trip-report',
+  contactPage: '/contact-us',
+  accommodation: '/accommodation',
+  ferryBooking: '/ferry-booking',
+  reviews: '/reviews',
+  gallery: '/gallery',
+  companyTerms: '/company-terms',
+  paymentMethods: '/payment-methods',
+  disclaimer: '/disclaimer',
+} as const;
+
+export type AppRoute = (typeof ROUTES)[keyof typeof ROUTES];
